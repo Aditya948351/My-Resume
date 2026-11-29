@@ -1,0 +1,150 @@
+\documentclass[9pt,a4paper,withhyper]{altacv}
+\geometry{left=0.95cm,right=0.95cm,top=0.7cm,bottom=0.7cm}
+
+\iftutex
+  \setmainfont{Roboto Slab}
+  \setsansfont{Lato}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage[rm]{roboto}
+  \usepackage[defaultsans]{lato}
+  \renewcommand{\familydefault}{\sfdefault}
+\fi
+
+\definecolor{Black}{HTML}{000000}
+\definecolor{DarkGray}{HTML}{2D2D2D}
+\definecolor{MyBlue}{HTML}{1A73E8}
+
+\colorlet{name}{Black}
+\colorlet{tagline}{MyBlue}
+\colorlet{heading}{Black}
+\colorlet{headingrule}{MyBlue}
+\colorlet{subheading}{Black}
+\colorlet{accent}{MyBlue}
+\colorlet{emphasis}{Black}
+\colorlet{body}{DarkGray}
+
+\renewcommand{\namefont}{\LARGE\rmfamily\bfseries}
+\renewcommand{\personalinfofont}{\footnotesize}
+\renewcommand{\cvsectionfont}{\normalsize\rmfamily\bfseries\MakeUppercase}
+\renewcommand{\cvsubsectionfont}{\small\bfseries}
+\renewcommand{\cvItemMarker}{{\footnotesize\textbullet}}
+
+% Compact single-column event header without icons
+\renewcommand{\cvevent}[4]{%
+  \vspace{0.14em}
+  \noindent\textbf{\small #1}%
+  \ifstrequal{#2}{}{}{ \textbar{} \textcolor{MyBlue}{\textbf{\small #2}}}%
+  \ifstrequal{#3}{}{}{\hfill {\footnotesize\textcolor{DarkGray}{#3}}}%
+  \ifstrequal{#4}{}{}{ {\footnotesize\textcolor{DarkGray}{\textbar{} #4}}}%
+  \par\vspace{0.03em}
+}
+
+\begin{document}
+
+%-------------------- HEADER --------------------
+\begin{minipage}{\linewidth}
+  {\LARGE\rmfamily\bfseries ADITYA AMOL PATIL} \\[0.12em]
+  {\normalsize\rmfamily\textcolor{MyBlue}{\textbf{Software Engineering \& DevOps Intern Candidate \textbar{} Java, C++, Python, Backend \& Cloud (AWS)}}} \\[0.18em]
+  {\footnotesize\textcolor{DarkGray}{
+    +91 9657329173 \hspace{0.4em}\textbar{}\hspace{0.4em}
+    \href{mailto:adityapatil9721@gmail.com}{adityapatil9721@gmail.com} \hspace{0.4em}\textbar{}\hspace{0.4em}
+    Nashik, Maharashtra \hspace{0.4em}\textbar{}\hspace{0.4em}
+    \href{https://github.com/Aditya948351}{github.com/Aditya948351} \hspace{0.4em}\textbar{}\hspace{0.4em}
+    \href{https://linkedin.com/in/aditya-patil-a7743a292}{linkedin.com/in/aditya-patil-a7743a292} \hspace{0.4em}\textbar{}\hspace{0.4em}
+    \href{https://devpath-website.web.app/}{devpath-website.web.app}
+  }}
+\end{minipage}
+\vspace{0.2em}
+
+%-------------------- SUMMARY --------------------
+\cvsection{Professional Summary}
+\noindent\small Final-year BE Information Technology student (graduating May 2027) with strong foundations in Data Structures \& Algorithms (DSA), Object-Oriented Programming (OOP), backend REST APIs, CI/CD automation, Docker, and AWS deployment. Experienced in shipping 2 live Android applications on Google Play Store with full QA testing, optimizing SQL queries, and collaborating in Agile engineering teams.
+
+%-------------------- EDUCATION --------------------
+\cvsection{Education}
+\noindent\textbf{Amrutvahini College of Engineering, Sangamner (SPPU)} \textbar{} BE in Information Technology \hfill 2023 -- May 2027\par
+\noindent\textbf{Relevant Coursework:} Data Structures \& Algorithms (DSA), Object-Oriented Design (OOP), Database Management Systems (DBMS), Operating Systems, Computer Networks
+
+%-------------------- TECHNICAL SKILLS --------------------
+\cvsection{Technical Skills}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.04em, parsep=0pt]
+  \item \textbf{Languages:} Java, C++, Python, SQL, JavaScript, Kotlin
+  \item \textbf{Backend \& Web:} REST APIs, Flask, Django, Node.js, Next.js, Jetpack Compose
+  \item \textbf{DevOps \& Cloud:} Docker, CI/CD, GitHub Actions, AWS (IaaS), Git, GitHub, Automated/QA Testing
+  \item \textbf{Databases:} MySQL, SQLite, Firebase, Room
+  \item \textbf{Core Concepts:} Data Structures \& Algorithms (Arrays, Trees, Graphs, Hash Maps, Sorting/Searching, Dynamic Programming), OOP, Agile/Scrum, Runtime Debugging
+\end{itemize}
+
+%-------------------- PROFESSIONAL EXPERIENCE --------------------
+\cvsection{Professional Experience}
+
+\cvevent{Software Development Intern}{Civora Nexus Pvt. Ltd.}{06/2025 -- 08/2025}{Pune, India}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item Developed scalable Python/Flask backend services and REST APIs for a City Resource Allocation Dashboard with SQL database integration.
+  \item Optimized SQL queries, debugged runtime issues, and accelerated Git-based deployment cycles alongside senior engineers in an Agile environment.
+\end{itemize}
+
+\cvevent{Project Trainee -- Digital Transformation (INBT Department)}{ABB}{08/2024 -- 11/2024}{Nashik, India}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item Built \textbf{Go DC} (digital Delivery Challan app) using Power Automate, Power BI, Power Apps, and SharePoint across Planning, Production, Stores, and Finance for 50+ employees.
+  \item Reduced manual effort by \textasciitilde83\% (3,600+ sheets saved annually, 50\% productivity boost) and won 2nd Prize in ABB's Maharashtra intercollege competition.
+\end{itemize}
+
+\cvevent{Android Developer Intern}{Google -- EduSkills Foundation}{01/2025 -- 04/2025}{Remote, India}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item Architected 3+ production-grade MVVM Android applications with REST/Retrofit integration and Firebase/Room data handling; contributed 4+ open-source Android modules.
+\end{itemize}
+
+\cvevent{Software Engineering Virtual Intern}{Accenture Nordics}{06/2024 -- 07/2024}{Remote}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item Applied Agile/Scrum workflows and data-driven performance analysis to optimize software delivery timelines and technology transformation strategies.
+\end{itemize}
+
+\cvevent{Founder \& Community Lead}{DevPath Community (\href{https://devpath-website.web.app/}{devpath-website.web.app})}{01/2025 -- Present}{Nashik, India}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item Managed a 1,000+ developer community, organized 15+ technical sessions and the national-level HackFiesta hackathon, and led open-source repositories.
+\end{itemize}
+
+\cvevent{Google Student Ambassador 2026 \& Freelance Web Developer}{Google (\#TeamGemini) \textbar{} \href{https://www.susampannfoods.com}{Susampann Foods}}{05/2026 -- Present}{India}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item Led campus Gemini/AI workshops and public speaking sessions as Google Student Ambassador; independently built and deployed \href{https://www.susampannfoods.com}{www.susampannfoods.com} for a freelance client.
+\end{itemize}
+
+%-------------------- PROJECTS --------------------
+\cvsection{Projects}
+
+\cvevent{Published Android Application -- Google Play Store (2 Live Apps)}{Kotlin, Jetpack Compose, QA Testing, Play Console}{}{}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item Independently designed, tested, and published 2 live production Android applications on Google Play Store, managing UI/UX, performance optimization, QA completion, and release lifecycle.
+\end{itemize}
+
+\cvevent{\href{https://github.com/Aditya948351/CodeBrahma-An-app-for-Developers}{Code Brahma -- AI Debugging (Live on Google Play Store)}}{Kotlin, Jetpack Compose, Python/Flask ML, OAuth, Firebase}{}{}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item Built and shipped an AI-powered code debugging Android app on Google Play Store, integrating Python ML models, Flask APIs, GitHub OAuth, and Firebase security.
+\end{itemize}
+
+\cvevent{Engilearn (AWS Cloud SaaS)}{Backend Engineering, AWS (IaaS), Scalable APIs}{}{}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item Engineered a scalable SaaS backend for AI-based quiz generation deployed on AWS, handling concurrent user requests with high availability and uptime.
+\end{itemize}
+
+\cvevent{Saksham (SIH 2025 Grand Finalist)}{Android, Jetpack Compose, ML Kit (OCR)}{}{}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item Built a multi-language (9 languages), high-reliability mobile platform serving 100+ government schemes with AI OCR document verification.
+\end{itemize}
+
+\cvevent{Traffic Optimization System (MARGVEDHA)}{YOLOv8, Agentic AI, Real-Time Streams}{}{}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item Led a 6-member engineering team to build a real-time video stream processing and route optimization system using YOLOv8 and Agentic AI.
+\end{itemize}
+
+%-------------------- ACHIEVEMENTS & CERTIFICATIONS --------------------
+\cvsection{Achievements \& Certifications}
+\begin{itemize}[leftmargin=1.0em, itemsep=0.03em, parsep=0pt]
+  \item \textbf{Competitions:} Smart India Hackathon 2025 Grand Finalist \textbar{} Participated in 4+ National Hackathons (1 Win).
+  \item \textbf{Open Source:} GirlScript Summer of Code (Ranked 97 / 41,000 globally; Project Admin \& Ambassador) \textbar{} IEEE Summer of Code Top 50 Contributor.
+  \item \textbf{Certifications:} Google Gen AI Exchange Program \textbar{} OpenCV University (AI \& Computer Vision) \textbar{} Edunet Foundation \& AICTE (Full Stack \& AI Tools).
+\end{itemize}
+
+\end{document}

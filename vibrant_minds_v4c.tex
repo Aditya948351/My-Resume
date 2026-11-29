@@ -1,0 +1,171 @@
+\documentclass[10pt,a4paper,withhyper]{altacv}
+\geometry{left=1.2cm,right=1.2cm,top=1.1cm,bottom=1.1cm}
+
+\iftutex
+  \setmainfont{Roboto Slab}
+  \setsansfont{Lato}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage[rm]{roboto}
+  \usepackage[defaultsans]{lato}
+  \renewcommand{\familydefault}{\sfdefault}
+\fi
+
+\definecolor{Black}{HTML}{000000}
+\definecolor{DarkGray}{HTML}{333333}
+\definecolor{MyBlue}{HTML}{1A73E8}
+
+\colorlet{name}{Black}
+\colorlet{tagline}{MyBlue}
+\colorlet{heading}{Black}
+\colorlet{headingrule}{MyBlue}
+\colorlet{subheading}{Black}
+\colorlet{accent}{MyBlue}
+\colorlet{emphasis}{Black}
+\colorlet{body}{DarkGray}
+
+\renewcommand{\namefont}{\Huge\rmfamily\bfseries}
+\renewcommand{\personalinfofont}{\small}
+\renewcommand{\cvsectionfont}{\large\rmfamily\bfseries\MakeUppercase}
+\renewcommand{\cvsubsectionfont}{\normalsize\bfseries}
+\renewcommand{\cvItemMarker}{{\small\textbullet}}
+
+% Clean single-column event header without decorative icons
+\renewcommand{\cvevent}[4]{%
+  \vspace{0.3em}
+  \noindent\textbf{\normalsize #1}%
+  \ifstrequal{#2}{}{}{ \textbar{} \textcolor{MyBlue}{\textbf{#2}}}%
+  \ifstrequal{#3}{}{}{\hfill {\small\textcolor{DarkGray}{#3}}}%
+  \par
+  \ifstrequal{#4}{}{}{%
+    {\small\textcolor{DarkGray}{#4}}\par
+  }
+  \vspace{0.1em}
+}
+
+% Clean single-column achievement line without decorative icons
+\newcommand{\cvach}[2]{%
+  \noindent\textbullet\ \textbf{#1:} #2\par\vspace{0.1em}
+}
+
+\begin{document}
+
+%-------------------- HEADER --------------------
+\begin{minipage}{\linewidth}
+  {\Huge\rmfamily\bfseries ADITYA AMOL PATIL} \\[0.22em]
+  {\large\rmfamily\textcolor{MyBlue}{\textbf{Associate Data Engineer \& Associate Data Scientist Aspirant \textbar{} Python, SQL \& AI/ML \textbar{} BE IT (2027)}}} \\[0.3em]
+  {\small\textcolor{DarkGray}{
+    +91 9657329173 \hspace{0.5em}\textbar{}\hspace{0.5em}
+    \href{mailto:adityapatil9721@gmail.com}{adityapatil9721@gmail.com} \hspace{0.5em}\textbar{}\hspace{0.5em}
+    Nashik, Maharashtra 422006 \\[0.18em]
+    \href{https://github.com/Aditya948351}{github.com/Aditya948351} \hspace{0.5em}\textbar{}\hspace{0.5em}
+    \href{https://linkedin.com/in/aditya-patil-a7743a292}{linkedin.com/in/aditya-patil-a7743a292} \hspace{0.5em}\textbar{}\hspace{0.5em}
+    \href{https://devpath-website.web.app/}{devpath-website.web.app} \hspace{0.5em}\textbar{}\hspace{0.5em}
+    Gitroll: 8.0
+  }}
+\end{minipage}
+\vspace{0.35em}
+
+%-------------------- SUMMARY --------------------
+\cvsection{Professional Summary}
+\noindent Information Technology engineering student (2023--2027, SGPA: 7.32/10) with a strong foundation in Python, SQL, backend data workflows, REST APIs, AI/ML, and cloud platforms (AWS, Firebase). Experienced in collaborating with senior engineers to build SQL integrated dashboards, deploying computer vision and generative AI solutions (PyTorch, TensorFlow, YOLOv8, OpenCV), and driving enterprise digitalisation at ABB. Strong analytical, problem solving, and communication skills demonstrated through leading teams to the Smart India Hackathon 2025 Grand Finale, serving as Google Student Ambassador 2026, and managing a 1,000+ developer community at DevPath.
+
+%-------------------- SKILLS --------------------
+\cvsection{Skills}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.12em, parsep=0pt]
+  \item \textbf{Data Engineering \& Databases:} SQL, MySQL, Data Processing, Data Integration, Backend Data Workflows, Big Data Analysis, Firebase, Room
+  \item \textbf{AI / Machine Learning:} Python, TensorFlow, PyTorch, Keras, OpenCV, YOLOv8/11, VLMs, Generative AI, ML Kit (OCR), Agentic AI
+  \item \textbf{Cloud, BI \& DevOps:} AWS (IaaS), Power BI, Power Automate, Power Apps, SharePoint, Docker, CI/CD, Git, GitHub, GitHub Actions
+  \item \textbf{Programming \& Frameworks:} Python, Kotlin, Java, JavaScript, C++, Flask, Django, REST APIs, Next.js, Node.js, Jetpack Compose
+  \item \textbf{Core Strengths:} Analytical Problem Solving, Communication, Public Speaking, Team Collaboration, Leadership, Agile, Scrum
+\end{itemize}
+
+%-------------------- EXPERIENCE --------------------
+\cvsection{Professional Experience}
+
+\cvevent{Project Trainee -- Digital Transformation (INBT Department)}{ABB}{08/2024 - 11/2024}{Nashik, India}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Analyzed enterprise operational data and workflows across Planning, Purchase, Production, Stores, GRN, Finance, and A\&R at ABB Plant 1.
+  \item Built \textbf{Go DC} (digital Delivery Challan system) using Power Automate, Power BI, Power Apps, SharePoint, and Outlook, centralizing data, automation, and BI reporting for 50+ employees.
+  \item Delivered 3,600+ sheets saved annually, \textasciitilde83\% process time reduction, and 50\% productivity improvement; secured 2nd position in the ABB Maharashtra intercollege competition (2025--26).
+\end{itemize}
+
+\cvevent{Software Development Intern}{Civora Nexus Pvt. Ltd.}{06/2025 - 08/2025}{Pune, India}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Collaborated with senior engineers to design and build a Python Flask City Resource Allocation Dashboard with SQL database integration and data processing workflows.
+  \item Developed and optimized REST APIs and backend services using Python, Flask, SQL, and Git, accelerating deployment cycles and improving resource tracking efficiency.
+\end{itemize}
+
+\cvevent{Software Engineering Virtual Intern}{Accenture Nordics}{06/2024 - 07/2024}{Remote}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Applied Agile and Scrum practices to analyze client performance datasets using data driven insights and formulate technology transformation strategies.
+\end{itemize}
+
+\cvevent{Community Manager}{DevPath Community (\href{https://devpath-website.web.app/}{devpath-website.web.app})}{01/2025 - Present}{Nashik, India}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Managed a community of 1,000+ developers across India, organizing 15+ technical sessions and mentorship initiatives in AI, Android, and open source; grew LinkedIn to 300+ followers.
+\end{itemize}
+
+\cvevent{Google Student Ambassador 2026}{Google (\#TeamGemini)}{05/2026 - Present}{India}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Led campus AI workshops, product trials, and public speaking sessions on Gemini tools while gathering structured student AI usage insights.
+\end{itemize}
+
+\cvevent{Android Developer Intern}{Google \textbar{} EduSkills Foundation (Virtual Internship)}{01/2025 - 04/2025}{Remote, India}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Contributed 4+ Android modules to open source projects and architected 3+ MVVM apps integrating Retrofit and Firebase for structured data handling.
+\end{itemize}
+
+%-------------------- PROJECTS --------------------
+\cvsection{Projects}
+
+\cvevent{Traffic Optimization System}{YOLOv8, Agentic AI, Computer Vision, Python}{}{}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Led a 6 member team to build and deploy a live traffic monitoring and route optimization system processing real time video streams using YOLOv8 and Agentic AI.
+\end{itemize}
+
+\cvevent{Engilearn}{Python, AI Quiz Generation, Cloud Deployment (AWS IaaS)}{}{}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Engineered a scalable SaaS backend for AI based quiz generation and deployed it on AWS cloud infrastructure to handle concurrent student requests reliably.
+\end{itemize}
+
+\cvevent{Saksham \textbar{} Smart India Hackathon Project}{Android, Jetpack Compose, ML Kit (OCR)}{}{}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Led team execution to build a citizen welfare platform connecting users to 100+ government schemes with AI OCR document verification and 9 language support; SIH 2025 Grand Finalist.
+\end{itemize}
+
+\cvevent{\href{https://github.com/Aditya948351/CodeBrahma-An-app-for-Developers}{Code Brahma: AI Debugging} \textbar{} Live on Google Play Store}{Python/Flask ML, Kotlin, Jetpack Compose, Firebase}{}{}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Built and published an AI powered code debugging Android app on the Google Play Store, integrating Python ML models, Flask APIs, GitHub OAuth, and Firebase authentication with complete testing.
+\end{itemize}
+
+\cvevent{Published Android Application -- Google Play Store}{Kotlin, Jetpack Compose, Testing \& Play Console}{}{}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Independently designed, tested, and published a second production Android application on Google Play Store (2 live Play Store apps total), managing full lifecycle delivery, QA testing completion, and release management.
+\end{itemize}
+
+\cvevent{\href{https://devpath-website.web.app/}{DevPath Community Website} (\href{https://github.com/devpathindcommunity-india/DevPath-Web}{GitHub})}{Next.js, Authentication, Real Time Events}{}{}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item Developed a centralized web platform (\href{https://devpath-website.web.app/}{devpath-website.web.app}) with secure auth and real time event updates supporting 1,000+ developers.
+\end{itemize}
+
+%-------------------- ACHIEVEMENTS --------------------
+\cvsection{Key Achievements}
+\cvach{DevPath Community \& HackFiesta}{Successfully connected 1,000+ developers across India and organized a National Level Hackathon: HackFiesta}
+\cvach{GirlScript Summer of Code (GSSoC)}{Ranked 97 among 41,000 developers globally in Open Source Contributions; served as Project Admin and Campus Ambassador}
+\cvach{Smart India Hackathon 2025}{Led team to the SIH 2025 Grand Finale (Grand Finalist)}
+\cvach{National Hackathons}{Participated in 4+ national level hackathons, winning 1 and leading cross functional teams}
+\cvach{Open Source \& Campus}{IEEE Summer of Code Top 50 Contributor \textbar{} LetsUpgrade Ambassador}
+
+%-------------------- EDUCATION --------------------
+\cvsection{Education}
+\cvevent{Amrutvahini College of Engineering}{BE in Information Technology}{09/2023 - 09/2027}{Sangamner, Maharashtra}
+\begin{itemize}[leftmargin=1.1em, itemsep=0.1em, parsep=0pt]
+  \item \textbf{SGPA:} 7.32/10 \hspace{0.5em}\textbar{}\hspace{0.5em} \textbf{Coursework:} Big Data Analysis, Machine Learning, Deep Learning, Project Development, Data Structures \& Algorithms, Object Oriented Design, DBMS, Operating Systems, Computer Networks
+\end{itemize}
+
+%-------------------- CERTIFICATIONS --------------------
+\cvsection{Certifications}
+\noindent OpenCV University (AI \& Computer Vision Bootcamps: PyTorch, TensorFlow, Keras, OpenCV, VLMs) \hspace{0.5em}\textbar{}\hspace{0.5em} Google Gen AI Exchange Program \hspace{0.5em}\textbar{}\hspace{0.5em} Edunet Foundation \& AICTE (Full Stack \& AI Tools)
+
+\end{document}
