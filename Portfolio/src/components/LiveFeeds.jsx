@@ -56,7 +56,6 @@ export default function LiveFeeds({ profile }) {
       }
       setLcStats(data);
 
-      // Try fetching recent accepted submissions from public alfa-leetcode-api
       try {
         const subRes = await fetch(
           `https://alfa-leetcode-api.onrender.com/${profile.leetcodeUsername}/acSubmission?limit=5`
@@ -68,7 +67,7 @@ export default function LiveFeeds({ profile }) {
           }
         }
       } catch {
-        // Recent submissions endpoint is optional
+        setLcRecent([]);
       }
     } catch (err) {
       setLcError(err.message);
@@ -97,18 +96,16 @@ export default function LiveFeeds({ profile }) {
         </button>
       </div>
 
-      {/* 4 Profile Cards: LinkedIn, GitRoll, GitHub, LeetCode */}
       <div className="cards-grid-4">
-        {/* LinkedIn Card */}
         <a
           href={profile.linkedinUrl}
           target="_blank"
           rel="noreferrer"
-          className="glass-card profile-card linkedin-card"
+          className="surface-card profile-card"
         >
           <div className="card-top">
-            <span className="icon-pill blue">
-              <Linkedin size={18} />
+            <span className="icon-box">
+              <Linkedin size={17} />
             </span>
             <ExternalLink size={15} className="muted-icon" />
           </div>
@@ -119,18 +116,17 @@ export default function LiveFeeds({ profile }) {
           <span className="card-cta">Connect on LinkedIn →</span>
         </a>
 
-        {/* GitRoll Card */}
         <a
-          href={profile.gitrollUrl || 'https://gitroll.io'}
+          href={profile.gitrollUrl}
           target="_blank"
           rel="noreferrer"
-          className="glass-card profile-card gitroll-card"
+          className="surface-card profile-card"
         >
           <div className="card-top">
-            <span className="icon-pill purple">
-              <Award size={18} />
+            <span className="icon-box">
+              <Award size={17} />
             </span>
-            <span className="score-badge">{profile.gitrollScore} / 10</span>
+            <span className="mono-badge">{profile.gitrollScore} / 10</span>
           </div>
           <h3>GitRoll Score</h3>
           <p className="card-sub">
@@ -139,18 +135,17 @@ export default function LiveFeeds({ profile }) {
           <span className="card-cta">View Engineering Profile →</span>
         </a>
 
-        {/* GitHub Card */}
         <a
           href={`https://github.com/${profile.githubUsername}`}
           target="_blank"
           rel="noreferrer"
-          className="glass-card profile-card github-card"
+          className="surface-card profile-card"
         >
           <div className="card-top">
-            <span className="icon-pill cyan">
-              <Github size={18} />
+            <span className="icon-box">
+              <Github size={17} />
             </span>
-            <span className="score-badge">
+            <span className="mono-badge">
               {ghUser ? `${ghUser.public_repos} Repos` : 'Live'}
             </span>
           </div>
@@ -163,18 +158,17 @@ export default function LiveFeeds({ profile }) {
           <span className="card-cta">Explore Repositories →</span>
         </a>
 
-        {/* LeetCode Card */}
         <a
           href={`https://www.leetcode.com/${profile.leetcodeUsername}`}
           target="_blank"
           rel="noreferrer"
-          className="glass-card profile-card leetcode-card"
+          className="surface-card profile-card"
         >
           <div className="card-top">
-            <span className="icon-pill amber">
-              <Code2 size={18} />
+            <span className="icon-box">
+              <Code2 size={17} />
             </span>
-            <span className="score-badge">
+            <span className="mono-badge">
               {lcStats ? `${lcStats.totalSolved} Solved` : 'DSA'}
             </span>
           </div>
@@ -184,8 +178,7 @@ export default function LiveFeeds({ profile }) {
         </a>
       </div>
 
-      {/* Additional Coding & Social Badges */}
-      <div className="filter-tabs" style={{ marginBottom: '1.25rem' }}>
+      <div className="secondary-links">
         {profile.hackerrankUrl && (
           <a href={profile.hackerrankUrl} target="_blank" rel="noreferrer" className="btn-ghost">
             <Code2 size={15} /> HackerRank (@ap8548328)
@@ -203,16 +196,14 @@ export default function LiveFeeds({ profile }) {
         )}
       </div>
 
-      {/* Live LeetCode + Live GitHub Repos Split */}
       <div className="feeds-split">
-        {/* Live LeetCode Panel */}
-        <div className="glass-card feed-panel">
+        <div className="surface-card">
           <div className="panel-header">
             <div className="panel-title">
-              <Activity size={18} className="accent-amber" />
+              <Activity size={17} className="accent-icon" />
               <h3>Live LeetCode DSA Feed</h3>
             </div>
-            <span className="live-dot">LIVE</span>
+            <span className="live-badge">LIVE</span>
           </div>
 
           {lcLoading ? (
@@ -221,7 +212,8 @@ export default function LiveFeeds({ profile }) {
             <div className="fallback-box">
               <p>{lcError}</p>
               <small>
-                Tip: Open Admin (bottom-right hidden trigger) to update your exact LeetCode username if different from <code>{profile.leetcodeUsername}</code>.
+                Open Admin to update your exact LeetCode username if different from{' '}
+                <code>{profile.leetcodeUsername}</code>.
               </small>
             </div>
           ) : (
@@ -257,12 +249,12 @@ export default function LiveFeeds({ profile }) {
                       className="lc-recent-item"
                     >
                       <span>{item.title}</span>
-                      <span className="tag-mini">{item.lang || 'Accepted'}</span>
+                      <span className="stack-pill">{item.lang || 'Accepted'}</span>
                     </a>
                   ))}
                 </div>
               ) : (
-                <p className="muted-text" style={{ marginTop: '0.75rem' }}>
+                <p className="muted-text" style={{ marginTop: '0.85rem' }}>
                   Acceptance Rate: <strong>{lcStats.acceptanceRate}%</strong> • Ranking:{' '}
                   <strong>#{lcStats.ranking?.toLocaleString()}</strong>
                 </p>
@@ -271,14 +263,13 @@ export default function LiveFeeds({ profile }) {
           )}
         </div>
 
-        {/* Live GitHub Repositories Panel */}
-        <div className="glass-card feed-panel">
+        <div className="surface-card">
           <div className="panel-header">
             <div className="panel-title">
-              <Github size={18} className="accent-cyan" />
+              <Github size={17} className="accent-icon" />
               <h3>Live GitHub Repositories</h3>
             </div>
-            <span className="live-dot">LIVE</span>
+            <span className="live-badge">LIVE</span>
           </div>
 
           {ghError ? (
@@ -301,7 +292,7 @@ export default function LiveFeeds({ profile }) {
                     </span>
                   </div>
                   <p>{repo.description || 'Engineering repository'}</p>
-                  {repo.language && <span className="tag-mini">{repo.language}</span>}
+                  {repo.language && <span className="stack-pill">{repo.language}</span>}
                 </a>
               ))}
             </div>

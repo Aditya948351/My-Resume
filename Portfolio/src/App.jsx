@@ -11,6 +11,7 @@ import {
   Award,
   Layers,
   Terminal,
+  X,
 } from 'lucide-react';
 import ThreeBackground from './components/ThreeBackground';
 import LiveFeeds from './components/LiveFeeds';
@@ -22,9 +23,9 @@ export default function App() {
   const [data, setData] = useState(DEFAULT_PORTFOLIO_DATA);
   const [expandedLang, setExpandedLang] = useState('kotlin');
   const [projectFilter, setProjectFilter] = useState('All');
+  const [selectedProject, setSelectedProject] = useState(null);
   const [adminOpen, setAdminOpen] = useState(false);
 
-  // Load Firestore overrides if configured
   useEffect(() => {
     loadPortfolioFromFirestore()
       .then((remote) => {
@@ -35,12 +36,14 @@ export default function App() {
       .catch(() => {});
   }, []);
 
-  // Hidden keyboard shortcut Ctrl+Shift+A to open Admin
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
         setAdminOpen(true);
+      }
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -60,7 +63,7 @@ export default function App() {
       <header className="navbar">
         <div className="nav-inner">
           <div className="brand">
-            <span className="brand-dot" />
+            <span className="brand-mark" />
             <span>ADITYA.DEV</span>
           </div>
           <nav className="nav-links">
@@ -75,14 +78,13 @@ export default function App() {
       </header>
 
       <main className="container">
-        {/* HERO */}
         <section className="hero">
           <div className="hero-badge">
             <Smartphone size={14} />
             <span>2 Live Play Store Apps • 3D &amp; Backend Engineering</span>
           </div>
           <h1>
-            Building <span className="gradient-text">Mobile Apps, 3D Systems</span> &amp; Scalable
+            Building <span className="hero-accent">Mobile Apps, 3D Systems</span> &amp; Scalable
             Backends.
           </h1>
           <p className="hero-headline">{data.profile.headline}</p>
@@ -94,19 +96,14 @@ export default function App() {
             <a href="#languages" className="btn-ghost">
               Interactive DSA &amp; Language Progress
             </a>
-            <a
-              href={`mailto:${data.profile.email}`}
-              className="btn-ghost"
-            >
+            <a href={`mailto:${data.profile.email}`} className="btn-ghost">
               Contact Me
             </a>
           </div>
         </section>
 
-        {/* PROFILE CARDS & LIVE FEEDS (LinkedIn, GitRoll, GitHub, LeetCode) */}
         <LiveFeeds profile={data.profile} />
 
-        {/* APPS DEVELOPED & CLIENT PROJECTS */}
         <section id="projects" className="section">
           <div className="section-head">
             <div>
@@ -128,23 +125,22 @@ export default function App() {
 
           <div className="projects-grid">
             {filteredProjects.map((proj) => (
-              <article key={proj.id} className="glass-card">
-                {/* Empty Image Placeholder Slot */}
+              <article key={proj.id} className="surface-card project-card">
                 <div className="image-slot">
                   {proj.imageUrl ? (
                     <img src={proj.imageUrl} alt={proj.title} />
                   ) : (
                     <>
-                      <ImageIcon size={24} />
+                      <ImageIcon size={22} />
                       <span>Image Placeholder</span>
                       <small>{proj.imageHint || 'Upload screenshot via Admin'}</small>
                     </>
                   )}
                 </div>
 
-                <div className="card-top" style={{ marginBottom: '0.4rem' }}>
-                  <span className="tag-mini">{proj.category}</span>
-                  {proj.badge && <span className="score-badge">{proj.badge}</span>}
+                <div className="card-top" style={{ marginBottom: '0.45rem' }}>
+                  <span className="stack-pill">{proj.category}</span>
+                  {proj.badge && <span className="mono-badge">{proj.badge}</span>}
                 </div>
                 <h3>{proj.title}</h3>
                 <p className="card-sub" style={{ marginTop: '0.4rem' }}>
@@ -153,21 +149,28 @@ export default function App() {
 
                 <div className="stack-row">
                   {proj.stack.map((tech) => (
-                    <span key={tech} className="tag-mini">
+                    <span key={tech} className="stack-pill">
                       {tech}
                     </span>
                   ))}
                 </div>
 
                 <div className="project-links">
+                  <button
+                    type="button"
+                    className="link-btn"
+                    onClick={() => setSelectedProject(proj)}
+                  >
+                    Quick View
+                  </button>
                   {proj.liveUrl && (
                     <a href={proj.liveUrl} target="_blank" rel="noreferrer">
-                      <ExternalLink size={14} /> Live / Store Link
+                      <ExternalLink size={14} /> Live / Store
                     </a>
                   )}
                   {proj.repoUrl && (
                     <a href={proj.repoUrl} target="_blank" rel="noreferrer">
-                      <Github size={14} /> Source Code
+                      <Github size={14} /> Source
                     </a>
                   )}
                 </div>
@@ -176,14 +179,13 @@ export default function App() {
           </div>
         </section>
 
-        {/* PROGRAMMING LANGUAGES & INTERACTIVE PROGRESS LINES */}
         <section id="languages" className="section">
           <div className="section-head">
             <div>
               <span className="eyebrow">Click Any Progress Line to Inspect Completed Topics</span>
               <h2>Programming Languages &amp; DSA Progress</h2>
             </div>
-            <span className="score-badge">{data.profile.dsaFocus}</span>
+            <span className="mono-badge">{data.profile.dsaFocus}</span>
           </div>
 
           <div className="lang-grid">
@@ -192,7 +194,7 @@ export default function App() {
               return (
                 <div
                   key={lang.id}
-                  className="glass-card lang-card"
+                  className="surface-card lang-card"
                   onClick={() => setExpandedLang(isOpen ? null : lang.id)}
                   role="button"
                   tabIndex={0}
@@ -207,7 +209,7 @@ export default function App() {
                     <div className="lang-title">
                       <span className="lang-dot" style={{ background: lang.color }} />
                       <span>{lang.name}</span>
-                      <span className="tag-mini">{lang.level}</span>
+                      <span className="stack-pill">{lang.level}</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                       <strong style={{ fontSize: '0.9rem' }}>{lang.progress}%</strong>
@@ -243,7 +245,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* PROFESSIONAL EXPERIENCE */}
         <section id="experience" className="section">
           <div className="section-head">
             <div>
@@ -255,7 +256,7 @@ export default function App() {
 
           <div className="exp-list">
             {data.experiences.map((exp) => (
-              <div key={exp.id} className="glass-card">
+              <div key={exp.id} className="surface-card">
                 <div className="exp-header">
                   <div>
                     <h3>{exp.role}</h3>
@@ -264,8 +265,8 @@ export default function App() {
                     </div>
                   </div>
                   <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                    {exp.type && <span className="tag-mini">{exp.type}</span>}
-                    <span className="score-badge">{exp.period}</span>
+                    {exp.type && <span className="stack-pill">{exp.type}</span>}
+                    <span className="mono-badge">{exp.period}</span>
                   </div>
                 </div>
                 <ul className="exp-bullets">
@@ -278,7 +279,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* CERTIFICATES */}
         <section id="certificates" className="section">
           <div className="section-head">
             <div>
@@ -290,7 +290,7 @@ export default function App() {
 
           <div className="certs-grid">
             {data.certificates.map((cert) => (
-              <div key={cert.id} className="glass-card">
+              <div key={cert.id} className="surface-card">
                 <div className="image-slot cert-slot">
                   {cert.imageUrl ? (
                     <img src={cert.imageUrl} alt={cert.title} />
@@ -303,8 +303,8 @@ export default function App() {
                   )}
                 </div>
                 <div className="card-top" style={{ marginBottom: '0.35rem' }}>
-                  <span className="tag-mini">{cert.issuer}</span>
-                  <span className="score-badge">{cert.date}</span>
+                  <span className="stack-pill">{cert.issuer}</span>
+                  <span className="mono-badge">{cert.date}</span>
                 </div>
                 <h3 style={{ fontSize: '1.02rem' }}>{cert.title}</h3>
                 <p className="card-sub" style={{ marginTop: '0.35rem' }}>
@@ -315,7 +315,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* SKILLS */}
         <section id="skills" className="section">
           <div className="section-head">
             <div>
@@ -327,14 +326,14 @@ export default function App() {
 
           <div className="skills-grid">
             {data.skills.map((grp) => (
-              <div key={grp.group} className="glass-card">
+              <div key={grp.group} className="surface-card">
                 <div className="panel-title" style={{ marginBottom: '0.75rem' }}>
-                  <Terminal size={16} className="accent-cyan" />
+                  <Terminal size={15} className="accent-icon" />
                   <h3 style={{ fontSize: '1rem' }}>{grp.group}</h3>
                 </div>
                 <div className="stack-row" style={{ margin: 0 }}>
                   {grp.items.map((item) => (
-                    <span key={item} className="tag-mini">
+                    <span key={item} className="stack-pill">
                       {item}
                     </span>
                   ))}
@@ -346,8 +345,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <span>© {new Date().getFullYear()} Aditya Amol Patil • Built with React &amp; Three.js</span>
-        {/* Hidden Admin Database Trigger */}
+        <span>© {new Date().getFullYear()} Aditya Amol Patil • React &amp; Three.js</span>
         <button
           className="hidden-admin-trigger"
           onClick={() => setAdminOpen(true)}
@@ -356,6 +354,62 @@ export default function App() {
           v1.0 • sys
         </button>
       </footer>
+
+      {selectedProject && (
+        <div className="modal-backdrop" onClick={() => setSelectedProject(null)}>
+          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+            <div className="panel-header">
+              <div className="panel-title">
+                <span className="stack-pill">{selectedProject.category}</span>
+                {selectedProject.badge && (
+                  <span className="mono-badge">{selectedProject.badge}</span>
+                )}
+              </div>
+              <button
+                className="btn-ghost"
+                onClick={() => setSelectedProject(null)}
+                style={{ padding: '0.35rem 0.55rem' }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div className="image-slot" style={{ height: '240px' }}>
+              {selectedProject.imageUrl ? (
+                <img src={selectedProject.imageUrl} alt={selectedProject.title} />
+              ) : (
+                <>
+                  <ImageIcon size={24} />
+                  <span>Image Placeholder</span>
+                  <small>{selectedProject.imageHint || 'Upload screenshot via Admin'}</small>
+                </>
+              )}
+            </div>
+            <h2 style={{ fontSize: '1.45rem', marginBottom: '0.5rem' }}>
+              {selectedProject.title}
+            </h2>
+            <p className="card-sub">{selectedProject.description}</p>
+            <div className="stack-row">
+              {selectedProject.stack.map((tech) => (
+                <span key={tech} className="stack-pill">
+                  {tech}
+                </span>
+              ))}
+            </div>
+            <div className="project-links">
+              {selectedProject.liveUrl && (
+                <a href={selectedProject.liveUrl} target="_blank" rel="noreferrer">
+                  <ExternalLink size={14} /> Live / Store Link
+                </a>
+              )}
+              {selectedProject.repoUrl && (
+                <a href={selectedProject.repoUrl} target="_blank" rel="noreferrer">
+                  <Github size={14} /> Source Code
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       <AdminModal
         isOpen={adminOpen}

@@ -286,7 +286,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       name: 'Kotlin',
       progress: 88,
       level: 'Production / Play Store',
-      color: '#7F52FF',
+      color: '#A3E635',
       topics: [
         'Kotlin Coroutines & Flows',
         'Jetpack Compose Declarative UI & State',

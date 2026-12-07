@@ -11,7 +11,6 @@ export default function AdminModal({ isOpen, onClose, data, setData }) {
   const [saveMsg, setSaveMsg] = useState('');
   const [activeTab, setActiveTab] = useState('projects');
 
-  // Form states
   const [newProj, setNewProj] = useState({
     title: '',
     category: 'Play Store App',
@@ -144,7 +143,7 @@ export default function AdminModal({ isOpen, onClose, data, setData }) {
       >
         <div className="panel-header">
           <div className="panel-title">
-            <Lock size={18} className="accent-cyan" />
+            <Lock size={17} className="accent-icon" />
             <h3>{unlocked ? 'Portfolio Admin Console (Firestore)' : 'Restricted Admin Access'}</h3>
           </div>
           <button className="btn-ghost" onClick={onClose} style={{ padding: '0.35rem 0.55rem' }}>
@@ -192,7 +191,16 @@ export default function AdminModal({ isOpen, onClose, data, setData }) {
             </div>
 
             {saveMsg && (
-              <p className="muted-text" style={{ color: '#34d399', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <p
+                className="muted-text"
+                style={{
+                  color: 'var(--accent)',
+                  marginBottom: '0.75rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                }}
+              >
                 <CheckCircle2 size={15} /> {saveMsg}
               </p>
             )}
@@ -200,21 +208,65 @@ export default function AdminModal({ isOpen, onClose, data, setData }) {
             {activeTab === 'projects' && (
               <div className="form-grid">
                 <form onSubmit={addProject} className="form-grid">
-                  <input className="input" placeholder="App / Project Title" value={newProj.title} onChange={(e) => setNewProj({ ...newProj, title: e.target.value })} />
+                  <input
+                    className="input"
+                    placeholder="App / Project Title"
+                    value={newProj.title}
+                    onChange={(e) => setNewProj({ ...newProj, title: e.target.value })}
+                  />
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
-                    <input className="input" placeholder="Category (Play Store App, Client Project...)" value={newProj.category} onChange={(e) => setNewProj({ ...newProj, category: e.target.value })} />
-                    <input className="input" placeholder="Badge (e.g. Live on Google Play)" value={newProj.badge} onChange={(e) => setNewProj({ ...newProj, badge: e.target.value })} />
+                    <input
+                      className="input"
+                      placeholder="Category (Play Store App, Client Project...)"
+                      value={newProj.category}
+                      onChange={(e) => setNewProj({ ...newProj, category: e.target.value })}
+                    />
+                    <input
+                      className="input"
+                      placeholder="Badge (e.g. Live on Google Play)"
+                      value={newProj.badge}
+                      onChange={(e) => setNewProj({ ...newProj, badge: e.target.value })}
+                    />
                   </div>
-                  <input className="input" placeholder="Tech Stack (comma separated)" value={newProj.stack} onChange={(e) => setNewProj({ ...newProj, stack: e.target.value })} />
-                  <input className="input" placeholder="Image URL (optional — leave empty for placeholder)" value={newProj.imageUrl} onChange={(e) => setNewProj({ ...newProj, imageUrl: e.target.value })} />
-                  <input className="input" placeholder="Live / Play Store URL" value={newProj.liveUrl} onChange={(e) => setNewProj({ ...newProj, liveUrl: e.target.value })} />
-                  <textarea className="textarea" placeholder="Description" value={newProj.description} onChange={(e) => setNewProj({ ...newProj, description: e.target.value })} />
-                  <button type="submit" className="btn-primary"><Plus size={16} /> Add Project</button>
+                  <input
+                    className="input"
+                    placeholder="Tech Stack (comma separated)"
+                    value={newProj.stack}
+                    onChange={(e) => setNewProj({ ...newProj, stack: e.target.value })}
+                  />
+                  <input
+                    className="input"
+                    placeholder="Image URL (optional — leave empty for placeholder)"
+                    value={newProj.imageUrl}
+                    onChange={(e) => setNewProj({ ...newProj, imageUrl: e.target.value })}
+                  />
+                  <input
+                    className="input"
+                    placeholder="Live / Play Store URL"
+                    value={newProj.liveUrl}
+                    onChange={(e) => setNewProj({ ...newProj, liveUrl: e.target.value })}
+                  />
+                  <textarea
+                    className="textarea"
+                    placeholder="Description"
+                    value={newProj.description}
+                    onChange={(e) => setNewProj({ ...newProj, description: e.target.value })}
+                  />
+                  <button type="submit" className="btn-primary">
+                    <Plus size={16} /> Add Project
+                  </button>
                 </form>
                 {data.projects.map((p) => (
                   <div key={p.id} className="admin-item-row">
-                    <span><strong>{p.title}</strong> ({p.category})</span>
-                    <button className="danger-btn" onClick={() => persist({ ...data, projects: data.projects.filter((x) => x.id !== p.id) })}>
+                    <span>
+                      <strong>{p.title}</strong> ({p.category})
+                    </span>
+                    <button
+                      className="danger-btn"
+                      onClick={() =>
+                        persist({ ...data, projects: data.projects.filter((x) => x.id !== p.id) })
+                      }
+                    >
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -225,19 +277,56 @@ export default function AdminModal({ isOpen, onClose, data, setData }) {
             {activeTab === 'experiences' && (
               <div className="form-grid">
                 <form onSubmit={addExperience} className="form-grid">
-                  <input className="input" placeholder="Role" value={newExp.role} onChange={(e) => setNewExp({ ...newExp, role: e.target.value })} />
+                  <input
+                    className="input"
+                    placeholder="Role"
+                    value={newExp.role}
+                    onChange={(e) => setNewExp({ ...newExp, role: e.target.value })}
+                  />
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
-                    <input className="input" placeholder="Company" value={newExp.company} onChange={(e) => setNewExp({ ...newExp, company: e.target.value })} />
-                    <input className="input" placeholder="Period (MM/YYYY - MM/YYYY)" value={newExp.period} onChange={(e) => setNewExp({ ...newExp, period: e.target.value })} />
+                    <input
+                      className="input"
+                      placeholder="Company"
+                      value={newExp.company}
+                      onChange={(e) => setNewExp({ ...newExp, company: e.target.value })}
+                    />
+                    <input
+                      className="input"
+                      placeholder="Period (MM/YYYY - MM/YYYY)"
+                      value={newExp.period}
+                      onChange={(e) => setNewExp({ ...newExp, period: e.target.value })}
+                    />
                   </div>
-                  <input className="input" placeholder="Location" value={newExp.location} onChange={(e) => setNewExp({ ...newExp, location: e.target.value })} />
-                  <textarea className="textarea" placeholder="Highlights (one bullet per line)" value={newExp.highlights} onChange={(e) => setNewExp({ ...newExp, highlights: e.target.value })} />
-                  <button type="submit" className="btn-primary"><Plus size={16} /> Add Experience</button>
+                  <input
+                    className="input"
+                    placeholder="Location"
+                    value={newExp.location}
+                    onChange={(e) => setNewExp({ ...newExp, location: e.target.value })}
+                  />
+                  <textarea
+                    className="textarea"
+                    placeholder="Highlights (one bullet per line)"
+                    value={newExp.highlights}
+                    onChange={(e) => setNewExp({ ...newExp, highlights: e.target.value })}
+                  />
+                  <button type="submit" className="btn-primary">
+                    <Plus size={16} /> Add Experience
+                  </button>
                 </form>
                 {data.experiences.map((exp) => (
                   <div key={exp.id} className="admin-item-row">
-                    <span><strong>{exp.role}</strong> — {exp.company}</span>
-                    <button className="danger-btn" onClick={() => persist({ ...data, experiences: data.experiences.filter((x) => x.id !== exp.id) })}>
+                    <span>
+                      <strong>{exp.role}</strong> — {exp.company}
+                    </span>
+                    <button
+                      className="danger-btn"
+                      onClick={() =>
+                        persist({
+                          ...data,
+                          experiences: data.experiences.filter((x) => x.id !== exp.id),
+                        })
+                      }
+                    >
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -248,19 +337,56 @@ export default function AdminModal({ isOpen, onClose, data, setData }) {
             {activeTab === 'certificates' && (
               <div className="form-grid">
                 <form onSubmit={addCertificate} className="form-grid">
-                  <input className="input" placeholder="Certificate Title" value={newCert.title} onChange={(e) => setNewCert({ ...newCert, title: e.target.value })} />
+                  <input
+                    className="input"
+                    placeholder="Certificate Title"
+                    value={newCert.title}
+                    onChange={(e) => setNewCert({ ...newCert, title: e.target.value })}
+                  />
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
-                    <input className="input" placeholder="Issuer" value={newCert.issuer} onChange={(e) => setNewCert({ ...newCert, issuer: e.target.value })} />
-                    <input className="input" placeholder="Year / Date" value={newCert.date} onChange={(e) => setNewCert({ ...newCert, date: e.target.value })} />
+                    <input
+                      className="input"
+                      placeholder="Issuer"
+                      value={newCert.issuer}
+                      onChange={(e) => setNewCert({ ...newCert, issuer: e.target.value })}
+                    />
+                    <input
+                      className="input"
+                      placeholder="Year / Date"
+                      value={newCert.date}
+                      onChange={(e) => setNewCert({ ...newCert, date: e.target.value })}
+                    />
                   </div>
-                  <input className="input" placeholder="Certificate Image URL (optional)" value={newCert.imageUrl} onChange={(e) => setNewCert({ ...newCert, imageUrl: e.target.value })} />
-                  <textarea className="textarea" placeholder="Details" value={newCert.details} onChange={(e) => setNewCert({ ...newCert, details: e.target.value })} />
-                  <button type="submit" className="btn-primary"><Plus size={16} /> Add Certificate</button>
+                  <input
+                    className="input"
+                    placeholder="Certificate Image URL (optional)"
+                    value={newCert.imageUrl}
+                    onChange={(e) => setNewCert({ ...newCert, imageUrl: e.target.value })}
+                  />
+                  <textarea
+                    className="textarea"
+                    placeholder="Details"
+                    value={newCert.details}
+                    onChange={(e) => setNewCert({ ...newCert, details: e.target.value })}
+                  />
+                  <button type="submit" className="btn-primary">
+                    <Plus size={16} /> Add Certificate
+                  </button>
                 </form>
                 {data.certificates.map((c) => (
                   <div key={c.id} className="admin-item-row">
-                    <span><strong>{c.title}</strong> — {c.issuer}</span>
-                    <button className="danger-btn" onClick={() => persist({ ...data, certificates: data.certificates.filter((x) => x.id !== c.id) })}>
+                    <span>
+                      <strong>{c.title}</strong> — {c.issuer}
+                    </span>
+                    <button
+                      className="danger-btn"
+                      onClick={() =>
+                        persist({
+                          ...data,
+                          certificates: data.certificates.filter((x) => x.id !== c.id),
+                        })
+                      }
+                    >
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -271,9 +397,11 @@ export default function AdminModal({ isOpen, onClose, data, setData }) {
             {activeTab === 'languages' && (
               <div className="form-grid">
                 {data.languages.map((lang) => (
-                  <div key={lang.id} className="glass-card" style={{ padding: '0.9rem' }}>
+                  <div key={lang.id} className="surface-card" style={{ padding: '0.9rem' }}>
                     <div className="lang-header">
-                      <strong>{lang.name} ({lang.progress}%)</strong>
+                      <strong>
+                        {lang.name} ({lang.progress}%)
+                      </strong>
                       <input
                         type="range"
                         min="10"
@@ -287,9 +415,15 @@ export default function AdminModal({ isOpen, onClose, data, setData }) {
                         className="input"
                         placeholder={`Add completed ${lang.name} topic...`}
                         value={topicInput[lang.id] || ''}
-                        onChange={(e) => setTopicInput({ ...topicInput, [lang.id]: e.target.value })}
+                        onChange={(e) =>
+                          setTopicInput({ ...topicInput, [lang.id]: e.target.value })
+                        }
                       />
-                      <button type="button" className="btn-ghost" onClick={() => addTopicToLanguage(lang.id)}>
+                      <button
+                        type="button"
+                        className="btn-ghost"
+                        onClick={() => addTopicToLanguage(lang.id)}
+                      >
                         <Plus size={14} /> Add
                       </button>
                     </div>
@@ -304,27 +438,49 @@ export default function AdminModal({ isOpen, onClose, data, setData }) {
                 <input
                   className="input"
                   value={data.profile.githubUsername}
-                  onChange={(e) => setData({ ...data, profile: { ...data.profile, githubUsername: e.target.value } })}
+                  onChange={(e) =>
+                    setData({
+                      ...data,
+                      profile: { ...data.profile, githubUsername: e.target.value },
+                    })
+                  }
                 />
                 <label className="muted-text">LeetCode Username</label>
                 <input
                   className="input"
                   value={data.profile.leetcodeUsername}
-                  onChange={(e) => setData({ ...data, profile: { ...data.profile, leetcodeUsername: e.target.value } })}
+                  onChange={(e) =>
+                    setData({
+                      ...data,
+                      profile: { ...data.profile, leetcodeUsername: e.target.value },
+                    })
+                  }
                 />
                 <label className="muted-text">GitRoll Score</label>
                 <input
                   className="input"
                   value={data.profile.gitrollScore}
-                  onChange={(e) => setData({ ...data, profile: { ...data.profile, gitrollScore: e.target.value } })}
+                  onChange={(e) =>
+                    setData({
+                      ...data,
+                      profile: { ...data.profile, gitrollScore: e.target.value },
+                    })
+                  }
                 />
                 <label className="muted-text">Current DSA Focus</label>
                 <input
                   className="input"
                   value={data.profile.dsaFocus}
-                  onChange={(e) => setData({ ...data, profile: { ...data.profile, dsaFocus: e.target.value } })}
+                  onChange={(e) =>
+                    setData({ ...data, profile: { ...data.profile, dsaFocus: e.target.value } })
+                  }
                 />
-                <button type="button" className="btn-primary" disabled={saving} onClick={() => persist(data)}>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  disabled={saving}
+                  onClick={() => persist(data)}
+                >
                   <Save size={16} /> {saving ? 'Saving...' : 'Save Profile Settings'}
                 </button>
               </div>

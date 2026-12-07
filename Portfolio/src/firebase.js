@@ -20,10 +20,6 @@ if (isFirebaseConfigured) {
   db = getFirestore(app);
 }
 
-/**
- * Verifies the entered admin password against the Firestore document:
- * Collection: "admin_config", Document: "auth", Field: "password"
- */
 export async function verifyAdminPassword(inputPassword) {
   if (!isFirebaseConfigured || !db) {
     throw new Error(
@@ -44,9 +40,6 @@ export async function verifyAdminPassword(inputPassword) {
   return inputPassword === storedPassword;
 }
 
-/**
- * Loads portfolio content from Firestore (portfolio_data/main) if available.
- */
 export async function loadPortfolioFromFirestore() {
   if (!isFirebaseConfigured || !db) return null;
   const ref = doc(db, 'portfolio_data', 'main');
@@ -54,9 +47,6 @@ export async function loadPortfolioFromFirestore() {
   return snap.exists() ? snap.data() : null;
 }
 
-/**
- * Saves the entire portfolio state to Firestore (portfolio_data/main).
- */
 export async function savePortfolioToFirestore(data) {
   if (!isFirebaseConfigured || !db) {
     throw new Error('Firebase is not configured. Cannot persist changes to Firestore.');
