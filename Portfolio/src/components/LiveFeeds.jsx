@@ -165,7 +165,7 @@ export default function LiveFeeds({ profile }) {
 
         {/* LeetCode Card */}
         <a
-          href={`https://leetcode.com/u/${profile.leetcodeUsername}/`}
+          href={`https://www.leetcode.com/${profile.leetcodeUsername}`}
           target="_blank"
           rel="noreferrer"
           className="glass-card profile-card leetcode-card"
@@ -182,6 +182,25 @@ export default function LiveFeeds({ profile }) {
           <p className="card-sub">{profile.dsaFocus}</p>
           <span className="card-cta">View DSA Profile →</span>
         </a>
+      </div>
+
+      {/* Additional Coding & Social Badges */}
+      <div className="filter-tabs" style={{ marginBottom: '1.25rem' }}>
+        {profile.hackerrankUrl && (
+          <a href={profile.hackerrankUrl} target="_blank" rel="noreferrer" className="btn-ghost">
+            <Code2 size={15} /> HackerRank (@ap8548328)
+          </a>
+        )}
+        {profile.huggingfaceUrl && (
+          <a href={profile.huggingfaceUrl} target="_blank" rel="noreferrer" className="btn-ghost">
+            <Award size={15} /> Hugging Face (@starkbyte45896)
+          </a>
+        )}
+        {profile.youtubeUrl && (
+          <a href={profile.youtubeUrl} target="_blank" rel="noreferrer" className="btn-ghost">
+            <ExternalLink size={15} /> YouTube
+          </a>
+        )}
       </div>
 
       {/* Live LeetCode + Live GitHub Repos Split */}
